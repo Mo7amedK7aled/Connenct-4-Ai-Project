@@ -99,3 +99,32 @@ AI visits 19,607 nodes without pruning and 722 with it.
 The board is 6 rows by 7 columns. A disc falls to the lowest empty cell of
 its column. Four discs in a line (across, down or on either diagonal) win.
 If the board fills up with no line of four, the game is a draw.
+
+## Architecture
+
+```mermaid
+flowchart TD
+subgraph group_interaction["Command-line play"]
+  node_cli["CLI and game loop<br/>[cli.py]"]
+end
+subgraph group_engine["Game and AI"]
+  node_rules["Rules and state<br/>[game.py]"]
+  node_ai["Minimax player<br/>[ai.py]"]
+end
+node_player(("Human player"))
+node_player -->|"chooses mode and moves"| node_cli
+node_cli -->|"creates and updates state"| node_rules
+node_cli -->|"requests AI move"| node_ai
+node_ai -->|"searches game states"| node_rules
+node_cli -->|"displays board and result"| node_player
+classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
+classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
+class node_cli toneBlue
+class node_rules,node_ai toneAmber
+class node_player toneIndigo
+```
